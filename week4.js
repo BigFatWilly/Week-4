@@ -27,39 +27,48 @@ people.forEach(name => console.log(name));
 
 // Task 3
 // Output only the longest name in the list people
-const longestName = people.reduce((longest, current) =>
-  current.length > longest.length ? current : longest
-);
+let longestName = people[0];
+for (let i = 1; i < people.length; i++) {
+  if (people[i].length > longestName.length) {
+    longestName = people[i];
+  }
+}
 console.log("\nLongest name:", longestName);
 
 // Task 4
 // Output all the names in alphabetical order.
-const alphabeticalNames = [...people].sort();
+let sortedNames = people.slice();
+sortedNames.sort();
 console.log("\nNames in alphabetical order:");
-alphabeticalNames.forEach(name => console.log(name));
+for (let i = 0; i < sortedNames.length; i++) {
+  console.log(sortedNames[i]);
+}
 
 // Task 5
 // Output all the names in order from longest to shortest last name.
 // NB! last name (not full name)
-const sortedByLastNameLength = [...people].sort((a, b) => {
-  const lastNameA = a.split(" ")[1];
-  const lastNameB = b.split(" ")[1];
+let sortedByLastName = people.slice();
+sortedByLastName.sort(function(a, b) {
+  let lastNameA = a.split(" ")[1];
+  let lastNameB = b.split(" ")[1];
   return lastNameB.length - lastNameA.length;
 });
-console.log("\nNames sorted by last name length (longest to shortest):");
-sortedByLastNameLength.forEach(name => console.log(name));
+console.log("\nNames sorted by last name length:");
+for (let i = 0; i < sortedByLastName.length; i++) {
+  console.log(sortedByLastName[i]);
+}
 
 // Task 6
 // Fix the following code
 
-function formatPeople(peopleArray) {
-  const output = [];
-  for (let i = 0; i < peopleArray.length; i++) {
-    output.push({ firstName: peopleArray[i].split(" ")[0], lastName: peopleArray[i].split(" ")[1] });
+function formatPeople(peopleList) {
+  let result = [];
+  for (let i = 0; i < peopleList.length; i++) {
+    result.push({ firstName: peopleList[i].split(" ")[0], lastName: peopleList[i].split(" ")[1] });
   }
-  return output;
+  return result;
 }
 
-const formattedPeople = formatPeople(people);
-console.log("\nFormatted people objects:");
+let formattedPeople = formatPeople(people);
+console.log("\nFormatted people:");
 console.log(formattedPeople);
