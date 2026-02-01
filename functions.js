@@ -1,32 +1,52 @@
-// The Simple Calculator
+// --- The Simple Calculator ---
 function multiply(a, b) {
   return a * b;
 }
 
-// The String Formatter
+// --- The String Formatter ---
 function formatName(first, last) {
-  const trimmedFirst = first.trim();
-  const trimmedLast = last.trim();
+  // Step 1: Remove extra spaces from both sides
+  var cleanFirst = first.trim();
+  var cleanLast = last.trim();
 
-  const capitalizedFirst =
-    trimmedFirst.charAt(0).toUpperCase() + trimmedFirst.slice(1).toLowerCase();
-  const capitalizedLast =
-    trimmedLast.charAt(0).toUpperCase() + trimmedLast.slice(1).toLowerCase();
+  // Step 2: Make the first name start with a capital letter
+  var firstLetter = cleanFirst.charAt(0).toUpperCase();
+  var restOfFirst = cleanFirst.slice(1).toLowerCase();
+  var fixedFirst = firstLetter + restOfFirst;
 
-  return `${capitalizedLast}, ${capitalizedFirst}`;
+  // Step 3: Make the last name start with a capital letter
+  var firstLetterLast = cleanLast.charAt(0).toUpperCase();
+  var restOfLast = cleanLast.slice(1).toLowerCase();
+  var fixedLast = firstLetterLast + restOfLast;
+
+  // Step 4: Put it together as "Last, First"
+  return fixedLast + ", " + fixedFirst;
 }
 
-// The Membership Checker
+// --- The Membership Checker ---
 function isAdult(age) {
-  return age >= 18;
+  if (age >= 18) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
-// The List Filter
+// --- The List Filter ---
 function getEvenNumbers(inputList) {
-  return inputList.filter((num) => num % 2 === 0);
+  var result = [];
+
+  for (var i = 0; i < inputList.length; i++) {
+    // A number is even if dividing by 2 leaves no remainder
+    if (inputList[i] % 2 === 0) {
+      result.push(inputList[i]);
+    }
+  }
+
+  return result;
 }
 
-// The Error Handler
+// --- The Error Handler ---
 function divide(a, b) {
   if (b === 0) {
     throw new Error("Cannot divide by zero");

@@ -1,35 +1,42 @@
-const { formatName } = require("../functions");
+var functions = require("../functions");
+var formatName = functions.formatName;
 
-describe('formatName(first, last) - The String Formatter', () => {
-  test('formats a normal name as "Last, First"', () => {
+describe("formatName(first, last) - The String Formatter", function () {
+  // Basic case: normal names
+  test('formats a normal name as "Last, First"', function () {
     expect(formatName("John", "Smith")).toBe("Smith, John");
   });
 
-  test("handles extra leading and trailing whitespace", () => {
+  // Handles extra spaces around the name
+  test("handles extra leading and trailing whitespace", function () {
     expect(formatName("  John  ", "  Smith  ")).toBe("Smith, John");
   });
 
-  test("normalizes all-uppercase input", () => {
+  // Handles wrong casing and fixes it
+  test("normalizes all-uppercase input", function () {
     expect(formatName("JOHN", "SMITH")).toBe("Smith, John");
   });
 
-  test("normalizes all-lowercase input", () => {
+  test("normalizes all-lowercase input", function () {
     expect(formatName("john", "smith")).toBe("Smith, John");
   });
 
-  test("normalizes mixed/random casing", () => {
+  test("normalizes mixed/random casing", function () {
     expect(formatName("sMiTh", "jOhN")).toBe("John, Smith");
   });
 
-  test("handles whitespace and incorrect casing together", () => {
+  // Handles both whitespace AND wrong casing at the same time
+  test("handles whitespace and incorrect casing together", function () {
     expect(formatName("  jANe  ", "  dOE  ")).toBe("Doe, Jane");
   });
 
-  test("handles single-character names", () => {
+  // Edge case: single character names
+  test("handles single-character names", function () {
     expect(formatName("a", "b")).toBe("B, A");
   });
 
-  test("preserves correct formatting when already proper case", () => {
+  // Already correct input should stay the same
+  test("preserves correct formatting when already proper case", function () {
     expect(formatName("Alice", "Wonder")).toBe("Wonder, Alice");
   });
 });
